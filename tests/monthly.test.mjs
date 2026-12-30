@@ -1,0 +1,50 @@
+// Dummy-data tests only. No Firebase access.
+import fs from 'node:fs'; import assert from 'node:assert';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const pure=html.match(/\/\*PURE-BEGIN\*\/([\s\S]*?)\/\*PURE-END\*\//)[1];
+const api=new Function(pure+';return{monthKey,daysInMonth,firstOffsetMon,normalizeMember,getMonthView,ensureMonth,toggleStamp,editHabit,deleteHabit,stampInfo}')();
+const {daysInMonth,firstOffsetMon,normalizeMember,getMonthView,ensureMonth,toggleStamp,editHabit,deleteHabit,stampInfo}=api;
+// calendar math incl. 2027+
+assert.equal(daysInMonth(2026,12),31); assert.equal(daysInMonth(2027,1),31);
+assert.equal(daysInMonth(2027,2),28); assert.equal(daysInMonth(2028,2),29);
+assert.equal(firstOffsetMon(2026,12),1); // 2026-12-01 Tue -> Mon offset 1
+assert.equal(firstOffsetMon(2027,1),4);  // 2027-01-01 Fri -> offset 4
+// existing Dec 2026 member (legacy top-level) preserved untouched by viewing/writing Jan
+const legacy={name:'Dummy',goal:'Dec goal',reward:'Dec reward',targetTime:'06:00',toleranceMinutes:30,
+ habits:[{id:'study',emoji:'📚',name:'勉強'}],days:{1:['study']},greetings:{1:'05:50'},plans:{},dailyTargets:{},v08:true};
+const before=JSON.stringify(legacy);
+const m=normalizeMember(JSON.parse(before));
+let jan=getMonthView(m,'2027-01');
+assert.equal(jan.goal,''); assert.equal(jan.targetTime,'06:00'); assert.equal(jan.toleranceMinutes,30); // inherited
+assert.equal(m.months['2027-01'],undefined); // viewing does not create/write
+const janW=ensureMonth(m,'2027-01'); janW.goal='Jan goal'; janW.reward='Jan reward';
+toggleStamp(m,'2027-01',2,m.habits[0]); janW.greetings[2]='05:55';
+assert.equal(m.goal,'Dec goal'); assert.equal(m.reward,'Dec reward');
+assert.deepEqual(m.days,{1:['study']}); assert.deepEqual(m.greetings,{1:'05:50'});
+assert.equal(m.months['2027-01'].goal,'Jan goal');
+assert.deepEqual(m.months['2027-01'].days,{2:['study']});
+// Feb inherits Jan target if changed, goal does not carry
+janW.targetTime='05:30'; assert.equal(getMonthView(m,'2027-02').targetTime,'05:30');
+assert.equal(getMonthView(m,'2027-02').goal,'');
+// past month view
+assert.equal(getMonthView(m,'2026-12').goal,'Dec goal');
+// edit stamp: past snapshot keeps old emoji/name
+editHabit(m,'study','英語','🔤');
+assert.deepEqual(stampInfo(m,'2026-12',1,'study'),{emoji:'📚',name:'勉強'});
+assert.deepEqual(stampInfo(m,'2027-01',2,'study'),{emoji:'📚',name:'勉強'});
+toggleStamp(m,'2027-01',3,m.habits[0]);
+assert.deepEqual(stampInfo(m,'2027-01',3,'study'),{emoji:'🔤',name:'英語'});
+// delete stamp: records survive, timeline info still resolvable via archive/snapshot
+deleteHabit(m,'study');
+assert.equal(m.habits.length,0); assert.deepEqual(m.days,{1:['study']});
+assert.deepEqual(m.months['2027-01'].days[2],['study']);
+assert.equal(stampInfo(m,'2026-12',1,'study').emoji,'📚');
+// toggle off removes only that day
+const m2=normalizeMember(JSON.parse(before)); toggleStamp(m2,'2026-12',1,m2.habits[0]);
+assert.deepEqual(m2.days,{}); assert.equal(m2.goal,'Dec goal');
+// static guards: no destructive habit-day cleanup, months in payload, red/ivory, month picker
+assert.ok(!html.includes("s.days[d]=s.days[d].filter(x=>x!==h.id)"));
+assert.ok(html.includes('months')); assert.ok(html.includes('id="monthPicker"'));
+assert.ok(html.includes('#c0392b')); assert.ok(html.includes('#fff8ec'));
+assert.ok(html.includes('stampChip')); // timeline stamps
+console.log('monthly.test.mjs: all dummy-data tests passed');
