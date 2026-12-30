@@ -2,113 +2,110 @@
 :root{--main:#D58B7C;--accent:#BD7569;--accent-dark:#A55F54;--bg:#FFF8F0;--card:#FFFDFA;--sub:#F5E3D8;--achieved:#F7E2D9;--sunrise:#F2C68E;--text:#76584D;--muted:#94766A;--line:#EFDDD2;--late:#E8E0DA;--plan:#F1E4CF}
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-main{max-width:640px;margin:auto;padding:20px 16px 104px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px "Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:auto;padding:22px 16px 90px}
 .en,.eyebrow,h1,.monthTitle,.countBig,nav button span{font-family:Nunito,"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:6px 2px 2px}
+header{display:flex;align-items:center;justify-content:space-between}
 .eyebrow{font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--accent)}
-h1{font-size:38px;line-height:1.1;margin:2px 0 4px;font-weight:900;color:var(--accent);letter-spacing:.01em}
+h1{font-size:30px;margin:0;font-weight:900;color:var(--accent);letter-spacing:.01em}
 .subcopy{margin:0;font-size:14px;color:var(--muted)}
-.headerRight{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.headerRight{display:flex;flex-direction:column;align-items:flex-end;flex:none}
 .sun{width:54px;height:54px}
-#lang,#welcomeLang{min-height:36px;padding:6px 12px;border:1px solid var(--line);background:var(--card);color:var(--accent);font-weight:800;border-radius:999px}
-#status{font-size:12px;color:var(--muted);margin:10px 2px 0}
+#lang,#welcomeLang{padding:10px 14px;border:1px solid var(--line);background:var(--card);color:var(--accent);font-weight:800;border-radius:999px}
+#status{font-size:12px;color:var(--muted)}
 button,input,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--sub);color:var(--text);min-height:44px}
+button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--sub);color:var(--text)}
 button:active{transform:translateY(1px)}
 button.active,.primary{background:var(--accent);color:#FFFDFA;font-weight:800}
 button:disabled{opacity:.55;cursor:default;transform:none}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:16px}
 h2{font-size:17px;margin:0 0 12px;color:var(--text)}
 h3{font-size:15px;margin:0 0 8px}
-textarea,input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#FFFDF9;color:var(--text);min-height:44px}
+textarea,input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#FFFDF9;color:var(--text)}
 textarea{resize:vertical}
 textarea:focus,input:focus{outline:2px solid var(--sunrise);outline-offset:1px}
 label{font-size:14px}
 .goalCard{background:#FBEDE3;border-color:#F3DCCB}
 .goalCard .eyebrow{margin-bottom:2px}
-.goalCard h2{font-size:15px;color:var(--accent);margin-bottom:10px}
-#goal{font-size:17px;font-weight:700;line-height:1.55;background:var(--card);border-color:#F0D9C8}
-.fieldLabel{display:block;margin:14px 0 6px;font-weight:700;font-size:13px;color:var(--accent)}
+.goalCard h2{font-size:17px;color:var(--accent)}
+#goal{font-weight:700;background:var(--card);border-color:#F0D9C8}
+.fieldLabel{display:block;margin-top:12px;font-weight:700;font-size:13px;color:var(--accent)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .spread{justify-content:space-between}
 .muted{font-size:12px;color:var(--muted)}
 .hidden{display:none}
 /* calendar */
 .calHead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.monthTitle{font-size:24px;font-weight:900;color:var(--accent);margin:0;line-height:1.2}
+.monthTitle{font-size:17px;font-weight:900;color:var(--accent);margin:0;line-height:1.2}
 .countWrap{text-align:right;flex:none}
-.countBig{font-size:26px;font-weight:900;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.countBig{font-size:17px;font-weight:900;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
 .countLabel{font-size:11px;color:var(--muted);letter-spacing:.08em}
-.bar{height:5px;background:var(--sub);border-radius:99px;overflow:hidden;margin:12px 0 4px}
+.bar{height:9px;background:var(--sub);border-radius:10px;overflow:hidden;margin:10px 0}
 .bar i{display:block;background:var(--main);height:100%;border-radius:99px;transition:width .3s}
-.monthNav{display:flex;gap:8px;align-items:center;margin:12px 0 4px}
-.monthNav button{min-width:44px;padding:8px 10px;background:var(--sub);color:var(--accent);font-weight:900;font-size:18px}
-.monthNav input{width:auto;flex:1;min-width:0;padding:8px 10px}
+.monthNav{display:flex;gap:8px;align-items:center;margin:10px 0}
+.monthNav button{padding:10px 14px;background:var(--sub);color:var(--accent);font-weight:900;font-size:18px}
+.monthNav input{width:auto;flex:1;min-width:0}
 #todayMonth{font-size:13px;font-weight:800}
-.legend{display:flex;gap:10px 14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0 12px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0}
 .legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--swatch);border:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.week{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:4px 0}
-.day{min-width:0;min-height:60px;padding:5px 1px;background:#FFFBF5;border:1px solid #F3E7DC;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;font-size:12px;color:var(--text)}
-.day .dnum{position:relative;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;font-weight:700;font-variant-numeric:tabular-nums}
-.day.sel{border:2px solid var(--accent);padding:4px 0}
+.week{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:6px 0}
+.day{min-width:0;min-height:54px;padding:5px 2px;background:#FFFBF5;border:1px solid #F3E7DC;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:12px;color:var(--text)}
+.day .dnum{font-weight:700;font-variant-numeric:tabular-nums}
+.day.sel{border:2px solid var(--accent)}
 .day.done{background:var(--achieved);border-color:#EFD2C4}
-.day.done .dnum::after{content:"";position:absolute;inset:-1px;border:2px solid var(--accent);border-radius:50%;opacity:.5;transform:rotate(-8deg) scale(1.08,.94)}
 .day.late{background:var(--late)}
 .day.late .times{color:#8A7A72}
 .day.plan{background:var(--plan)}
 .day.plan .times{color:#9A7B4F}
-.marks{font-size:13px;line-height:1.25;overflow-wrap:anywhere;text-align:center}
-.times{font-size:9.5px;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent-dark)}
+.marks{font-size:15px;overflow-wrap:anywhere;text-align:center}
+.times{font-size:10px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent-dark)}
 /* hello */
-.helloCard{padding:14px}
-#hello{width:100%;min-height:76px;border-radius:14px;background:var(--accent);color:#FFFDFA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:14px}
-#hello .helloMain{font-size:21px;font-weight:900;letter-spacing:.04em}
+#hello{width:100%;border-radius:12px;background:var(--accent);color:#FFFDFA;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#hello .helloMain{font-size:17px;font-weight:900;letter-spacing:.04em}
 #hello .helloSub{font-family:Nunito,system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;opacity:.85}
 #hello.sent{background:var(--sub);color:var(--accent-dark)}
-#helloStatus{text-align:center;margin:8px 0 0}
+#helloStatus{margin:8px 0 14px}
 /* stamps */
 #stamps{gap:8px}
-.stampBtn{background:#FBF0E7;border:1.5px solid var(--line);color:var(--text);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+.stampBtn{background:#FBF0E7;border:1.5px solid var(--line);color:var(--text);border-radius:12px;padding:10px 14px;font-weight:700;max-width:100%;overflow-wrap:anywhere}
 .stampBtn.active{background:var(--achieved);border-color:var(--main);color:var(--accent-dark);box-shadow:inset 0 0 0 1px var(--main)}
 .stampBtn.active::before{content:"✓ "}
-.habitRow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F6E9DE}
+.habitRow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F6E9DE}
 .habitRow .hname{overflow-wrap:anywhere}
-.del{padding:6px 12px;min-height:40px;font-size:13px;background:var(--sub);color:var(--accent-dark);font-weight:700}
-#plan{width:100%;margin-top:12px;font-weight:700}
+.del{padding:3px 8px;background:var(--sub);color:var(--accent-dark);font-weight:700}
+#plan{font-weight:700}
 #plan.planned{background:var(--plan);color:#8A6A3B;border:1.5px solid var(--sunrise)}
 /* timeline / members */
-.feedItem{padding:14px 2px;border-bottom:1px solid #F6E9DE}
+.feedItem{padding:12px 0;border-bottom:1px solid #F6E9DE}
 .feedItem:last-child{border-bottom:0}
 .feedHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.feedHead strong{font-size:16px}
+.feedHead strong{font-size:15px}
 .feedTime{font-family:Nunito,system-ui,sans-serif;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
-.feedHello{margin:2px 0 8px}
+.feedHello{margin:4px 0}
 .feedStamps{display:flex;flex-wrap:wrap;gap:6px}
-.stampChip{display:inline-block;background:#FBEDE3;border:1px solid #F0D9C8;color:var(--accent-dark);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;overflow-wrap:anywhere;max-width:100%}
-.member{padding:14px 2px;border-bottom:1px solid #F6E9DE}
+.stampChip{display:inline-block;background:#FBEDE3;border:1px solid #F0D9C8;color:var(--accent-dark);border-radius:10px;padding:8px;font-size:13px;font-weight:700;overflow-wrap:anywhere;max-width:100%}
+.member{padding:12px 0;border-bottom:1px solid #F6E9DE}
 .member:last-child{border-bottom:0}
 .member p{margin:4px 0;overflow-wrap:anywhere}
-.member.self{background:#FBEDE3;border:1.5px solid var(--main);border-radius:14px;padding:14px;margin:8px 0 12px}
-.selfBadge{display:inline-block;background:var(--main);color:#FFFDFA;font-size:11px;font-weight:800;padding:2px 9px;border-radius:20px;margin-left:7px;vertical-align:2px}
+.member.self{background:#FBEDE3;border:2px solid var(--main);border-radius:16px;padding:14px;margin:8px 0 12px}
+.selfBadge{display:inline-block;background:var(--main);color:#FFFDFA;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;margin-left:7px;vertical-align:2px}
 /* nav */
-nav{position:fixed;bottom:0;left:0;right:0;background:#FFF6EA;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;z-index:50}
-nav button{flex:1;max-width:160px;min-width:0;min-height:54px;padding:6px 2px;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#FFF6EA;border-top:1px solid var(--line);padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;z-index:50}
+nav button{flex:1;max-width:200px;min-width:0;min-height:44px;padding:10px 5px;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px}
 nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav button span{font-size:11px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+nav button span{font-size:13px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
 nav button.active{background:var(--achieved);color:var(--accent-dark)}
 /* settings / welcome */
 #createTeam,#joinTeam,#welcomeCreate,#teamHistoryTitle,#teamHistory{display:none!important}
 #teamCode{background:#FFFBF5}
-#toleranceMinutes{width:110px}
+#toleranceMinutes{width:100px}
 #targetTime{width:auto}
 #welcome .modeTabs{display:flex;gap:8px;margin:16px 0}
 #welcome .modeTabs button{flex:1}
 #welcome label{display:block;margin-top:12px}
 #welcome label span{display:block;margin-bottom:5px}
 #welcome [hidden]{display:none!important}
-#welcomeTitle{font-size:26px}
 /* welcome / settings decoration only: layout & spacing unchanged */
 #welcome section{background:var(--card);border-color:#F0D9C8;box-shadow:inset 0 4px 0 var(--sunrise)}
 #welcome .welcomeBrand{display:flex;align-items:center;gap:8px}
@@ -123,9 +120,9 @@ nav button.active{background:var(--achieved);color:var(--accent-dark)}
 #welcomeStatus:not(:empty),#passStatus:not(:empty),#teamState:not(:empty){color:var(--accent-dark);font-weight:700}
 #settings h2{color:var(--accent-dark)}
 #logout{background:#FBF0E7;border:1.5px solid var(--line);font-weight:800}
-hr{border:0;border-top:1px solid var(--line);margin:20px 0}
-@media(max-width:380px){h1{font-size:32px}.sun{width:44px;height:44px}.day{min-height:56px}.marks{font-size:12px}}
-</style><main><header><div><div class="eyebrow">KK MORNING CLUB</div><h1>Good morning!</h1><p class="subcopy" id="subcopy">今日も、自分のペースで。</p></div><div class="headerRight"><button id="lang" aria-label="Language">EN</button><svg class="sun" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#F2C68E" stroke-width="4" stroke-linecap="round"><line x1="32" y1="4" x2="32" y2="12"/><line x1="10" y1="14" x2="16" y2="20"/><line x1="54" y1="14" x2="48" y2="20"/><line x1="4" y1="34" x2="12" y2="34"/><line x1="52" y1="34" x2="60" y2="34"/></g><path d="M16 44a16 16 0 0 1 32 0z" fill="#F2C68E"/><line x1="8" y1="50" x2="56" y2="50" stroke="#D58B7C" stroke-width="4" stroke-linecap="round"/><line x1="16" y1="58" x2="48" y2="58" stroke="#F5E3D8" stroke-width="4" stroke-linecap="round"/></svg></div></header><p id="status">未接続 · チーム設定から参加</p><div id="home"><section class="goalCard"><div class="eyebrow">MY MONTHLY GOAL</div><h2 id="goalTitle">朝活目標</h2><textarea id="goal" rows="2" placeholder="今月はどんな自分になりたい？"></textarea><label class="fieldLabel" for="reward">達成したらご褒美</label><textarea id="reward" rows="2" maxlength="300" placeholder="達成したら何をする？"></textarea><div class="row spread" style="margin-top:14px"><label for="targetTime">目標起床時間</label><input id="targetTime" type="time" aria-label="Target greeting time"></div><div class="row spread" style="margin-top:10px"><label for="toleranceMinutes">達成の許容範囲（分）</label><input id="toleranceMinutes" type="number" min="0" max="1440" step="1" inputmode="numeric" value="0"></div><p id="deadlineHint" class="muted"></p></section><section><div class="calHead"><div><div class="eyebrow">STAMP CARD</div><h2 class="monthTitle" id="calTitle">カレンダー</h2></div><div class="countWrap"><div class="countBig" id="count"></div><div class="countLabel" id="countLabel">達成日数</div></div></div><div class="bar" aria-hidden="true"><i id="progressBar" style="width:0%"></i></div><div class="monthNav"><button id="prevMonth" aria-label="Previous month">‹</button><input id="monthPicker" type="month" aria-label="Month"><button id="nextMonth" aria-label="Next month">›</button><button id="todayMonth">今月</button></div><p class="muted">目標時刻＋許容範囲以内のおはよう打刻で達成。超過は達成日数に含めず、予定ありの日は目標日数から除外します。</p><div class="legend"><span style="--swatch:#F7E2D9">達成</span><span style="--swatch:#E8E0DA">時刻超過</span><span style="--swatch:#FFFBF5">未記録</span><span style="--swatch:#F1E4CF">予定あり</span></div><div class="grid" id="calendar"></div></section><section class="helloCard"><button id="hello" class="primary"></button><p id="helloStatus" class="muted"></p></section><section><div class="eyebrow">MY STAMPS</div><h2 id="daytitle"></h2><div id="stamps" class="row"></div><p class="muted">日付を選び、スタンプを押すと記録・もう一度押すと解除</p></section><section id="dailyRecord"><div class="eyebrow">DAILY LOG</div><h2 id="detailTitle"></h2><button id="plan"></button><div id="dailyTarget" style="margin-top:14px"></div><div id="timeDetail" style="margin-top:12px"></div></section><section><div class="eyebrow">STAMP SETTINGS</div><h2>自分のスタンプ設定</h2><div id="habits"></div><form id="add" class="row" style="margin-top:12px"><input id="emoji" maxlength="12" placeholder="📚" style="width:65px" required><input id="habitname" maxlength="30" placeholder="英語の勉強" style="flex:1;min-width:100px" required><button class="primary">追加</button></form></section></div><div id="social" class="hidden"><section><div class="eyebrow">GOOD MORNING FEED</div><h2 class="monthTitle" style="font-size:22px">Morning log</h2><div class="row spread" style="margin-bottom:12px"><button id="prevDay">‹</button><strong id="socialDate"></strong><button id="nextDay">›</button></div><p class="muted">同じチームのメンバーが表示されます。</p><div id="feed"></div></section></div><div id="team" class="hidden"><section><div class="eyebrow">TEAM GOALS</div><h2 id="teamTitle">みんなの朝活目標</h2><p class="muted">同じチームのメンバーが表示されます。</p><div id="members"></div></section></div><div id="settings" class="hidden"><section><div class="eyebrow">SETTINGS</div><h2>チーム設定</h2><label>表示名<input id="nickname" readonly maxlength="30" placeholder="ニックネーム"></label><div class="row" style="margin-top:12px"><p id="currentTeam" class="muted" style="overflow-wrap:anywhere"></p><input id="teamCode" readonly placeholder="招待コード / Invite code" maxlength="64"><button id="createTeam">チーム作成</button><button id="joinTeam">参加</button><button id="copyTeam">コードをコピー</button></div><p id="teamState" class="muted"></p><hr><h2 id="passTitle"></h2><p id="passHelp" class="muted"></p><button id="issuePass" class="primary"></button><button id="copyPass" hidden></button><input id="issuedPass" readonly hidden autocomplete="off" style="margin-top:8px"><p id="passStatus" role="status" class="muted"></p><p class="muted">招待コードを友達に共有してください。</p><h2 id="teamHistoryTitle"></h2><div id="teamHistory"></div><hr><button id="logout" style="width:100%;color:#A55F54"></button></section></div></main><nav><button id="navhome" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="4"/><path d="M12 3v2M4.9 5.9l1.4 1.4M19.1 5.9l-1.4 1.4M3 13h2M19 13h2M5 20h14"/></svg><span id="navLabelHome">マイ記録</span></button><button id="navsocial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 16 0z"/><path d="M2 15h20M6 19h12"/></svg><span id="navLabelSocial">おはよう</span></button><button id="navteam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.6 1.6 4 4"/></svg><span id="navLabelTeam">みんなの目標</span></button><button id="navsettings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span id="navLabelSettings">設定</span></button></nav><div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" style="position:fixed;inset:0;z-index:1000;background:#FFF8F0;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto"><section style="width:100%;max-width:420px;margin:auto"><div class="row spread"><div class="welcomeBrand"><svg class="sunSmall" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#F2C68E" stroke-width="4" stroke-linecap="round"><line x1="32" y1="4" x2="32" y2="12"/><line x1="10" y1="14" x2="16" y2="20"/><line x1="54" y1="14" x2="48" y2="20"/><line x1="4" y1="34" x2="12" y2="34"/><line x1="52" y1="34" x2="60" y2="34"/></g><path d="M16 44a16 16 0 0 1 32 0z" fill="#F2C68E"/><line x1="8" y1="50" x2="56" y2="50" stroke="#D58B7C" stroke-width="4" stroke-linecap="round"/><line x1="16" y1="58" x2="48" y2="58" stroke="#F5E3D8" stroke-width="4" stroke-linecap="round"/></svg><div class="eyebrow">KK MORNING CLUB</div></div><button id="welcomeLang">EN</button></div><h1 id="welcomeTitle">Good morning!</h1><p id="welcomeIntro">今日も、自分のペースで。小さな朝の習慣を、みんなと一緒に。</p><div class="modeTabs"><button id="joinToggle" class="active" type="button"></button><button id="restoreToggle" type="button"></button></div><label><span id="welcomeNameLabel">表示名</span><input id="welcomeName" maxlength="30" autocomplete="nickname" placeholder="ニックネーム" style="width:100%"></label><label style="display:block;margin-top:12px"><span id="welcomeCodeLabel">招待コード</span><input id="welcomeCode" maxlength="64" style="width:100%" autocomplete="off" autocapitalize="none" placeholder="招待コード"></label><button id="welcomeJoin" class="primary" style="width:100%;margin-top:16px">チームに参加</button><button id="welcomeCreate" style="width:100%;margin-top:8px">新しいチームを作る</button><div id="restorePanel" hidden><label><span id="restoreLabel"></span><input id="restorePass" placeholder="XXXX-XXXX-XXXX" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" style="margin-top:8px"></label><button id="restoreGo" class="primary" style="width:100%;margin-top:8px"></button></div><p id="welcomeStatus" role="status" class="muted"></p></section></div><script>const $=id=>document.getElementById(id);let lang=localStorage.getItem('kk-language')||'ja';const T=(ja,en)=>lang==='en'?en:ja;
+hr{border:0;border-top:1px solid var(--line)}
+@media(max-width:420px){nav button{font-size:11px;padding:8px 2px}.sun{width:44px;height:44px}}
+</style><main><header><div><div class="eyebrow">KK MORNING CLUB</div><h1>Good morning!</h1><p class="subcopy" id="subcopy">今日も、自分のペースで。</p></div><div class="headerRight"><button id="lang" aria-label="Language">EN</button><svg class="sun" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#F2C68E" stroke-width="4" stroke-linecap="round"><line x1="32" y1="4" x2="32" y2="12"/><line x1="10" y1="14" x2="16" y2="20"/><line x1="54" y1="14" x2="48" y2="20"/><line x1="4" y1="34" x2="12" y2="34"/><line x1="52" y1="34" x2="60" y2="34"/></g><path d="M16 44a16 16 0 0 1 32 0z" fill="#F2C68E"/><line x1="8" y1="50" x2="56" y2="50" stroke="#D58B7C" stroke-width="4" stroke-linecap="round"/><line x1="16" y1="58" x2="48" y2="58" stroke="#F5E3D8" stroke-width="4" stroke-linecap="round"/></svg></div></header><p id="status">未接続 · チーム設定から参加</p><div id="home"><section class="goalCard"><div class="eyebrow">MY MONTHLY GOAL</div><h2 id="goalTitle">朝活目標</h2><textarea id="goal" rows="2" placeholder="今月はどんな自分になりたい？"></textarea><label class="fieldLabel" for="reward">達成したらご褒美</label><textarea id="reward" rows="2" maxlength="300" placeholder="達成したら何をする？"></textarea><div class="row spread" style="margin-top:14px"><label for="targetTime">目標起床時間</label><input id="targetTime" type="time" aria-label="Target greeting time"></div><div class="row spread" style="margin-top:10px"><label for="toleranceMinutes">達成の許容範囲（分）</label><input id="toleranceMinutes" type="number" min="0" max="1440" step="1" inputmode="numeric" value="0"></div><p id="deadlineHint" class="muted"></p></section><section><div class="calHead"><div><div class="eyebrow">STAMP CARD</div><h2 class="monthTitle" id="calTitle">カレンダー</h2></div><div class="countWrap"><div class="countBig" id="count"></div><div class="countLabel" id="countLabel">達成日数</div></div></div><div class="bar" aria-hidden="true"><i id="progressBar" style="width:0%"></i></div><div class="monthNav"><button id="prevMonth" aria-label="Previous month">‹</button><input id="monthPicker" type="month" aria-label="Month"><button id="nextMonth" aria-label="Next month">›</button><button id="todayMonth">今月</button></div><p class="muted">目標時刻＋許容範囲以内のおはよう打刻で達成。超過は達成日数に含めず、予定ありの日は目標日数から除外します。</p><div class="legend"><span style="--swatch:#F7E2D9">達成</span><span style="--swatch:#E8E0DA">時刻超過</span><span style="--swatch:#FFFBF5">未記録</span><span style="--swatch:#F1E4CF">予定あり</span></div><div class="grid" id="calendar"></div></section><section class="helloCard"><button id="hello" class="primary"></button><p id="helloStatus" class="muted"></p></section><section><div class="eyebrow">MY STAMPS</div><h2 id="daytitle"></h2><div id="stamps" class="row"></div><p class="muted">日付を選び、スタンプを押すと記録・もう一度押すと解除</p></section><section id="dailyRecord"><div class="eyebrow">DAILY LOG</div><h2 id="detailTitle"></h2><button id="plan"></button><div id="dailyTarget" style="margin-top:14px"></div><div id="timeDetail" style="margin-top:12px"></div></section><section><div class="eyebrow">STAMP SETTINGS</div><h2>自分のスタンプ設定</h2><div id="habits"></div><form id="add" class="row" style="margin-top:12px"><input id="emoji" maxlength="12" placeholder="📚" style="width:65px" required><input id="habitname" maxlength="30" placeholder="英語の勉強" style="flex:1;min-width:100px" required><button class="primary">追加</button></form></section></div><div id="social" class="hidden"><section><div class="eyebrow">GOOD MORNING FEED</div><h2 class="monthTitle">Morning log</h2><div class="row spread" style="margin-bottom:12px"><button id="prevDay">‹</button><strong id="socialDate"></strong><button id="nextDay">›</button></div><p class="muted">同じチームのメンバーが表示されます。</p><div id="feed"></div></section></div><div id="team" class="hidden"><section><div class="eyebrow">TEAM GOALS</div><h2 id="teamTitle">みんなの朝活目標</h2><p class="muted">同じチームのメンバーが表示されます。</p><div id="members"></div></section></div><div id="settings" class="hidden"><section><div class="eyebrow">SETTINGS</div><h2>チーム設定</h2><label>表示名<input id="nickname" readonly maxlength="30" placeholder="ニックネーム"></label><div class="row" style="margin-top:12px"><p id="currentTeam" class="muted" style="overflow-wrap:anywhere"></p><input id="teamCode" readonly placeholder="招待コード / Invite code" maxlength="64"><button id="createTeam">チーム作成</button><button id="joinTeam">参加</button><button id="copyTeam">コードをコピー</button></div><p id="teamState" class="muted"></p><hr><h2 id="passTitle"></h2><p id="passHelp" class="muted"></p><button id="issuePass" class="primary"></button><button id="copyPass" hidden></button><input id="issuedPass" readonly hidden autocomplete="off" style="margin-top:8px"><p id="passStatus" role="status" class="muted"></p><p class="muted">招待コードを友達に共有してください。</p><h2 id="teamHistoryTitle"></h2><div id="teamHistory"></div><hr><button id="logout" style="width:100%;color:#A55F54"></button></section></div></main><nav><button id="navhome" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="4"/><path d="M12 3v2M4.9 5.9l1.4 1.4M19.1 5.9l-1.4 1.4M3 13h2M19 13h2M5 20h14"/></svg><span id="navLabelHome">マイ記録</span></button><button id="navsocial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 16 0z"/><path d="M2 15h20M6 19h12"/></svg><span id="navLabelSocial">おはよう</span></button><button id="navteam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.6 1.6 4 4"/></svg><span id="navLabelTeam">みんなの目標</span></button><button id="navsettings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span id="navLabelSettings">設定</span></button></nav><div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" style="position:fixed;inset:0;z-index:1000;background:#FFF8F0;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto"><section style="width:100%;max-width:420px;margin:auto"><div class="row spread"><div class="welcomeBrand"><svg class="sunSmall" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#F2C68E" stroke-width="4" stroke-linecap="round"><line x1="32" y1="4" x2="32" y2="12"/><line x1="10" y1="14" x2="16" y2="20"/><line x1="54" y1="14" x2="48" y2="20"/><line x1="4" y1="34" x2="12" y2="34"/><line x1="52" y1="34" x2="60" y2="34"/></g><path d="M16 44a16 16 0 0 1 32 0z" fill="#F2C68E"/><line x1="8" y1="50" x2="56" y2="50" stroke="#D58B7C" stroke-width="4" stroke-linecap="round"/><line x1="16" y1="58" x2="48" y2="58" stroke="#F5E3D8" stroke-width="4" stroke-linecap="round"/></svg><div class="eyebrow">KK MORNING CLUB</div></div><button id="welcomeLang">EN</button></div><h1 id="welcomeTitle">Good morning!</h1><p id="welcomeIntro">今日も、自分のペースで。小さな朝の習慣を、みんなと一緒に。</p><div class="modeTabs"><button id="joinToggle" class="active" type="button"></button><button id="restoreToggle" type="button"></button></div><label><span id="welcomeNameLabel">表示名</span><input id="welcomeName" maxlength="30" autocomplete="nickname" placeholder="ニックネーム" style="width:100%"></label><label style="display:block;margin-top:12px"><span id="welcomeCodeLabel">招待コード</span><input id="welcomeCode" maxlength="64" style="width:100%" autocomplete="off" autocapitalize="none" placeholder="招待コード"></label><button id="welcomeJoin" class="primary" style="width:100%;margin-top:16px">朝活をはじめる</button><button id="welcomeCreate" style="width:100%;margin-top:8px">新しいチームを作る</button><div id="restorePanel" hidden><label><span id="restoreLabel"></span><input id="restorePass" placeholder="XXXX-XXXX-XXXX" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" style="margin-top:8px"></label><button id="restoreGo" class="primary" style="width:100%;margin-top:8px"></button></div><p id="welcomeStatus" role="status" class="muted"></p></section></div><script>const $=id=>document.getElementById(id);let lang=localStorage.getItem('kk-language')||'ja';const T=(ja,en)=>lang==='en'?en:ja;
 /*PURE-BEGIN*/
 const LEGACY_KEY='2026-12';
 function monthKey(y,m){return y+'-'+String(m).padStart(2,'0')}
@@ -235,7 +232,7 @@ function translate(){document.documentElement.lang=lang;document.title=T('KK朝�
 $('lang').onclick=()=>{lang=T('en','ja');localStorage.setItem('kk-language',lang);translate();render()};
 translate();render();
 window.kk={get:()=>JSON.parse(JSON.stringify(s)),connect:(uid,id,writer)=>{myUid=uid;teamId=id;syncWrite=writer},disconnect:()=>{syncWrite=null;remoteMembers={};render()},remote:m=>{remoteMembers=m||{};render()},restore:m=>{s=normalizeMember(JSON.parse(JSON.stringify(m||{})));$('nickname').value=s.name||'';localStorage.setItem('ohayou-dec26',JSON.stringify(s));render()},tr:T};
-const welcomeText=()=>{for(const[id,ja,en]of[['welcomeTitle','Good morning!','Good morning!'],['welcomeIntro','今日も、自分のペースで。小さな朝の習慣を、みんなと一緒に。','Your pace, your morning. Small habits, together.'],['welcomeNameLabel','表示名','Display name'],['welcomeCodeLabel','招待コード','Invite code'],['welcomeJoin','初めて参加する','Join for the first time'],['welcomeCreate','新しいチームを作る','Create a new team'],['welcomeLang','EN','日本語']])$(id).textContent=T(ja,en);$('welcomeName').placeholder=T('ニックネーム','Nickname');$('welcomeCode').placeholder=T('招待コード','Invite code')};
+const welcomeText=()=>{for(const[id,ja,en]of[['welcomeTitle','Good morning!','Good morning!'],['welcomeIntro','今日も、自分のペースで。小さな朝の習慣を、みんなと一緒に。','Your pace, your morning. Small habits, together.'],['welcomeNameLabel','表示名','Display name'],['welcomeCodeLabel','招待コード','Invite code'],['welcomeJoin','朝活をはじめる','Start your morning'],['welcomeCreate','新しいチームを作る','Create a new team'],['welcomeLang','EN','日本語']])$(id).textContent=T(ja,en);$('welcomeName').placeholder=T('ニックネーム','Nickname');$('welcomeCode').placeholder=T('招待コード','Invite code')};
 $('welcomeLang').onclick=()=>$('lang').click();$('welcomeName').value=s.name==='自分'?'':s.name||'';$('welcomeCode').value=new URLSearchParams(location.search).get('invite')||'';
 const oldTranslate=translate;translate=function(){oldTranslate();welcomeText();$('createTeam').textContent=T('チーム作成','Create team');$('joinTeam').textContent=T('参加','Join');$('copyTeam').textContent=T('コードをコピー','Copy code')};translate();render();
 </script><script type="module">

@@ -62,4 +62,9 @@ assert.ok(html.includes('<h1 id="welcomeTitle">Good morning!</h1>'));
 assert.ok(html.includes('小さな朝の習慣を、みんなと一緒に。'));
 assert.ok(html.includes('#welcome .modeTabs button.active'));
 assert.ok(html.includes('id="restorePass"')); // personal PASS restore kept
+// original (pre-recolor) spacing restored, no circle ring on calendar dates
+assert.ok(!html.includes('.dnum::after')); // no ○ stamp ring on dates
+for(const s of ['padding:22px 16px 90px','border-radius:22px;padding:18px;margin-top:16px','min-height:54px;padding:5px 2px','h1{font-size:30px;margin:0'])
+  assert.ok(html.includes(s),'original spacing '+s);
+assert.ok(html.includes("['welcomeJoin','朝活をはじめる','Start your morning']"));
 console.log('monthly.test.mjs: all dummy-data tests passed');
