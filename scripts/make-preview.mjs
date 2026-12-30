@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 const src = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const dummy = {
-  name:'まぐ', goal:'引き続き起きれなかったを1桁！朝から運動！', reward:'甘い飲み物を飲む！！',
+  name:'まぐ', goal:'引き続き起きれなかったを1桁！朝から運動！\n休日は7時起き！', reward:'甘い飲み物を飲む！！',
   targetTime:'05:00', toleranceMinutes:15,
   habits:[{id:'study',emoji:'📚',name:'勉強'},{id:'read',emoji:'📖',name:'読書'},{id:'exercise',emoji:'🏃',name:'運動'}],
   days:{1:['study'],4:['exercise'],30:['study','exercise']},

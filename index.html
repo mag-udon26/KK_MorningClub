@@ -20,8 +20,9 @@ button:disabled{opacity:.55;cursor:default;transform:none}
 section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:16px}
 h2{font-size:17px;margin:0 0 12px;color:var(--text)}
 h3{font-size:15px;margin:0 0 8px}
-textarea,input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#FFFDF9;color:var(--text)}
+textarea,input{width:100%;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#FFFDF9;color:var(--text)}
 textarea{resize:vertical}
+#goal,#reward{overflow:hidden;overflow-wrap:anywhere;word-break:break-word}
 textarea:focus,input:focus{outline:2px solid var(--sunrise);outline-offset:1px}
 label{font-size:14px}
 #goal{background:#FFFDF9}
@@ -46,11 +47,11 @@ label{font-size:14px}
 .week{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:6px 0}
 .day{min-width:0;min-height:54px;padding:5px 2px;background:#FFFBF5;border:1px solid transparent;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:12px;color:var(--text)}
 .day .dnum{font-weight:700;font-variant-numeric:tabular-nums}
-.day.sel{border:2px solid var(--accent)}
 .day.done{background:var(--achieved);border-color:#EFD2C4}
 .day.late{background:var(--late)}
 .day.late .times{color:#8A7A72}
 .day.plan{background:var(--plan)}
+.day.sel,.day.sel.done,.day.sel.late,.day.sel.plan{border:3px solid #8F4A3E;box-shadow:inset 0 0 0 1px #8F4A3E}
 .day.plan .times{color:#9A7B4F}
 .marks{font-size:15px;overflow-wrap:anywhere;text-align:center}
 .times{font-size:10px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent-dark)}
@@ -155,7 +156,8 @@ function targetFor(mo,d){return mo.dailyTargets?.[d]??mo.targetTime??""}
 let remoteMembers={},myUid='',teamId='',syncWrite=null;
 function save(){localStorage.setItem('ohayou-dec26',JSON.stringify(s));if(syncWrite)syncWrite(JSON.parse(JSON.stringify(s)))}
 function el(tag,txt,cls){let a=document.createElement(tag);a.textContent=txt||'';if(cls)a.className=cls;return a}
-function syncInputs(mo){const set=(id,v)=>{const e=$(id);if(document.activeElement!==e&&e.value!==(v||''))e.value=v||''};set('goal',mo.goal);set('reward',mo.reward);set('targetTime',mo.targetTime);const tol=$('toleranceMinutes');if(document.activeElement!==tol)tol.value=grace(mo.toleranceMinutes);$('monthPicker').value=viewKey()}
+function fitTextareas(){for(const id of['goal','reward']){const e=$(id);if(!e||e.offsetParent===null)continue;e.style.height='auto';e.style.height=(e.scrollHeight+2)+'px'}}
+function syncInputs(mo){const set=(id,v)=>{const e=$(id);if(document.activeElement!==e&&e.value!==(v||''))e.value=v||''};set('goal',mo.goal);set('reward',mo.reward);set('targetTime',mo.targetTime);const tol=$('toleranceMinutes');if(document.activeElement!==tol)tol.value=grace(mo.toleranceMinutes);$('monthPicker').value=viewKey();fitTextareas()}
 function render(){const key=viewKey(),mo=getMonthView(s,key),dim=daysInMonth(viewYear,viewMonth);
 $('goalTitle').textContent=T('🎯 '+viewMonth+'月の朝活目標','🎯 Morning goal for '+monthNamesEn[viewMonth-1]+' '+viewYear);
 $('calTitle').textContent=monthTitle();$('teamTitle').textContent=T('みんなの'+viewMonth+'月の朝活目標','Team goals for '+monthNamesEn[viewMonth-1]+' '+viewYear);
@@ -214,7 +216,8 @@ $('reward').oninput=e=>{ensureMonth(s,viewKey()).reward=e.target.value;save();re
 $('goal').oninput=e=>{ensureMonth(s,viewKey()).goal=e.target.value;save();render()};
 $('nickname').value=s.name;$('nickname').oninput=e=>{s.name=e.target.value;save();render()};
 $('add').onsubmit=e=>{e.preventDefault();s.habits.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),emoji:$('emoji').value.trim(),name:$('habitname').value.trim()});e.target.reset();save();render()};
-function nav(page){for(const id of['home','social','team','settings']){$(id).classList.toggle('hidden',id!==page);$('nav'+id).classList.toggle('active',id===page)}window.scrollTo(0,0)}
+function nav(page){for(const id of['home','social','team','settings']){$(id).classList.toggle('hidden',id!==page);$('nav'+id).classList.toggle('active',id===page)}if(page==='home')fitTextareas();window.scrollTo(0,0)}
+if(window.addEventListener)window.addEventListener('resize',fitTextareas);
 for(const id of['home','social','team','settings'])$('nav'+id).onclick=()=>nav(id);
 const dict={"達成の許容範囲（分）":"Grace period (minutes)","達成":"Achieved","時刻超過":"Past target","未記録":"Not recorded","🎁 達成したらご褒美":"🎁 Reward for reaching your goal","達成したら何をする？":"How will you reward yourself?","予定あり":"Scheduled","⏰ 目標おはよう時刻":"⏰ Target greeting time","今月はどんな自分になりたい？":"What do you want to achieve this month?","目標時刻＋許容範囲以内のおはよう打刻で達成。超過は達成日数に含めず、予定ありの日は目標日数から除外します。":"Greetings count within the target plus grace period. Late greetings do not count; scheduled days are excluded from the target.","日付を選び、スタンプを押すと記録・もう一度押すと解除":"Select a date and tap a stamp to add or remove it","自分のスタンプ設定":"My habit stamps","英語の勉強":"Study English","追加":"Add","おはようタイムライン":"Good morning feed","同じチームのメンバーが表示されます。":"Team members are shown here.","チーム設定":"Team settings","⚙️ チーム設定":"⚙️ Team settings","表示名":"Display name","ニックネーム":"Nickname","招待コードを友達に共有してください。":"Share the invite code with your friends.","未接続 · チーム設定から参加":"Not connected · Join from team settings"};
 const staticNodes=[];const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);while(walker.nextNode()){const n=walker.currentNode;if(dict[n.nodeValue.trim()])staticNodes.push([n,n.nodeValue.trim()])}
