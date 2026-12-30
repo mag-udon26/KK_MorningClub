@@ -7,7 +7,7 @@ const dummy = {
   habits:[{id:'study',emoji:'📚',name:'勉強'},{id:'read',emoji:'📖',name:'読書'},{id:'exercise',emoji:'🏃',name:'運動'}],
   days:{1:['study'],4:['exercise'],30:['study','exercise']},
   greetings:{1:'04:55',2:'05:02',3:'05:10',4:'05:20',30:'05:32'},
-  plans:{5:true,6:true}, dailyTargets:{}, stampSnapshots:{}, archivedHabits:[], v08:true,
+  plans:{5:true,6:true}, dailyTargets:{30:'05:00'}, stampSnapshots:{}, archivedHabits:[], v08:true,
   months:{'2027-01':{goal:'1月も朝から運動',reward:'新しい本',targetTime:'05:00',toleranceMinutes:15,
     days:{1:['exercise']},greetings:{1:'05:05'},plans:{},dailyTargets:{},stampSnapshots:{}}},
 };
