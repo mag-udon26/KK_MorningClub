@@ -56,4 +56,10 @@ assert.ok(html.includes('class="sun"')); // sunrise SVG
 // home order: goal -> calendar -> hello -> stamps -> daily log -> stamp settings
 const order=['id="goal"','id="calendar"','id="hello"','id="stamps"','id="dailyRecord"','id="habits"'].map(x=>html.indexOf(x));
 assert.ok(order.every((v,i)=>v>=0&&(i===0||v>order[i-1])),'home section order');
+// login / welcome decoration (layout & spacing unchanged)
+assert.ok(html.includes('class="sunSmall"')); // sunrise SVG on welcome
+assert.ok(html.includes('<h1 id="welcomeTitle">Good morning!</h1>'));
+assert.ok(html.includes('小さな朝の習慣を、みんなと一緒に。'));
+assert.ok(html.includes('#welcome .modeTabs button.active'));
+assert.ok(html.includes('id="restorePass"')); // personal PASS restore kept
 console.log('monthly.test.mjs: all dummy-data tests passed');
