@@ -20,3 +20,11 @@ node tests/monthly.test.mjs
 python3 -m http.server 8000
 # http://localhost:8000/ を開く
 ```
+
+## UIリニューアル（コーラル×アイボリー）
+
+- コンセプト「今日も、自分のペースで。」配色は #D58B7C / #BD7569 / #FFF8F0 などの柔らかいコーラル系。
+- ヘッダー「Good morning!」＋太陽SVG、スタンプカード風カレンダー（達成数・プログレスバー・インク丸スタンプ）、
+  大きなおはようボタン、Morning log タイムライン、線画アイコンの下部ナビ。
+- デザイン変更のみで、データ構造・Firebase同期・ログイン/PASS・日英切替は従来どおり。
+- ダミーテスト: `node tests/monthly.test.mjs && node tests/dom-smoke.mjs`（Firebase未接続）。

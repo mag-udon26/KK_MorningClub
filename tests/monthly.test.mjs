@@ -42,9 +42,18 @@ assert.equal(stampInfo(m,'2026-12',1,'study').emoji,'📚');
 // toggle off removes only that day
 const m2=normalizeMember(JSON.parse(before)); toggleStamp(m2,'2026-12',1,m2.habits[0]);
 assert.deepEqual(m2.days,{}); assert.equal(m2.goal,'Dec goal');
-// static guards: no destructive habit-day cleanup, months in payload, red/ivory, month picker
+// static guards: no destructive habit-day cleanup, months in payload, coral/ivory UI, month picker
 assert.ok(!html.includes("s.days[d]=s.days[d].filter(x=>x!==h.id)"));
 assert.ok(html.includes('months')); assert.ok(html.includes('id="monthPicker"'));
-assert.ok(html.includes('#c0392b')); assert.ok(html.includes('#fff8ec'));
+for(const c of ['#D58B7C','#BD7569','#FFF8F0','#FFFDFA','#F5E3D8','#F7E2D9','#F2C68E','#76584D','#94766A'])
+  assert.ok(html.includes(c),'palette '+c);
+assert.ok(!html.includes('#c0392b')); // no vivid primary red
 assert.ok(html.includes('stampChip')); // timeline stamps
+assert.ok(html.includes('Good morning!')); assert.ok(html.includes('今日も、自分のペースで。'));
+assert.ok(html.includes('MY MONTHLY GOAL')); assert.ok(html.includes('Morning log'));
+assert.ok(html.includes('Have a lovely morning.')); assert.ok(html.includes('id="progressBar"'));
+assert.ok(html.includes('class="sun"')); // sunrise SVG
+// home order: goal -> calendar -> hello -> stamps -> daily log -> stamp settings
+const order=['id="goal"','id="calendar"','id="hello"','id="stamps"','id="dailyRecord"','id="habits"'].map(x=>html.indexOf(x));
+assert.ok(order.every((v,i)=>v>=0&&(i===0||v>order[i-1])),'home section order');
 console.log('monthly.test.mjs: all dummy-data tests passed');
