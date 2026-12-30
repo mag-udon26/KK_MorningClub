@@ -49,17 +49,23 @@ for(const c of ['#D58B7C','#BD7569','#FFF8F0','#FFFDFA','#F5E3D8','#F7E2D9','#F2
   assert.ok(html.includes(c),'palette '+c);
 assert.ok(!html.includes('#c0392b')); // no vivid primary red
 assert.ok(html.includes('stampChip')); // timeline stamps
-assert.ok(html.includes('Good morning!')); assert.ok(html.includes('今日も、自分のペースで。'));
-assert.ok(html.includes('MY MONTHLY GOAL')); assert.ok(html.includes('Morning log'));
-assert.ok(html.includes('Have a lovely morning.')); assert.ok(html.includes('id="progressBar"'));
-assert.ok(html.includes('class="sun"')); // sunrise SVG
+// original structure restored (screenshot), coral colors only
+assert.ok(html.includes('<small>GOOD MORNING CLUB</small><h1 id="mainTitle">KK朝活部 ☀️</h1>'));
+assert.ok(html.includes('🎯 12月の朝活目標')); assert.ok(html.includes('🎁 達成したらご褒美'));
+assert.ok(html.includes('⏰ 目標おはよう時刻')); assert.ok(html.includes('達成の許容範囲（分）'));
+assert.ok(html.includes('id="calTitle">2026年 12月</h2>'));
+assert.ok(html.includes("count+' / '+target+T('日',' days')")); // 15 / 26日 format
+assert.ok(!html.includes('MY MONTHLY GOAL')); assert.ok(!html.includes('Morning log'));
+assert.ok(!html.includes('id="progressBar"')); assert.ok(!html.includes('Good morning!</h1>'));
+assert.ok(html.includes('☀️ マイ記録')); assert.ok(html.includes('👋 おはよう'));
+assert.ok(html.includes('👥 みんなの目標')); assert.ok(html.includes('⚙️ チーム設定'));
+assert.ok(html.includes('おはようタイムライン'));
 // home order: goal -> calendar -> hello -> stamps -> daily log -> stamp settings
-const order=['id="goal"','id="calendar"','id="hello"','id="stamps"','id="dailyRecord"','id="habits"'].map(x=>html.indexOf(x));
+const order=['id="goal"','id="calendar"','id="dailyRecord"','id="hello"','id="stamps"','id="habits"'].map(x=>html.indexOf(x));
 assert.ok(order.every((v,i)=>v>=0&&(i===0||v>order[i-1])),'home section order');
 // login / welcome decoration (layout & spacing unchanged)
-assert.ok(html.includes('class="sunSmall"')); // sunrise SVG on welcome
-assert.ok(html.includes('<h1 id="welcomeTitle">Good morning!</h1>'));
-assert.ok(html.includes('小さな朝の習慣を、みんなと一緒に。'));
+assert.ok(html.includes('<h1 id="welcomeTitle">☀️ KK朝活部へようこそ！</h1>'));
+assert.ok(html.includes('名前と招待コードを入力して朝活を始めよう。'));
 assert.ok(html.includes('#welcome .modeTabs button.active'));
 assert.ok(html.includes('id="restorePass"')); // personal PASS restore kept
 // original (pre-recolor) spacing restored, no circle ring on calendar dates

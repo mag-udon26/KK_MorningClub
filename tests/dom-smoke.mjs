@@ -70,9 +70,8 @@ const $ = id => byId[id];
 assert.ok($('count').textContent.includes('/'), 'count rendered: ' + $('count').textContent);
 assert.ok($('calendar').children.length >= 35, 'calendar cells');
 assert.ok($('hello').textContent.includes('おはよう'), 'hello button');
-assert.ok($('hello').textContent.includes('Have a lovely morning.'), 'hello subtext');
 assert.ok($('stamps').children.length === 2, 'stamp buttons');
-assert.ok($('navLabelHome').textContent === 'マイ記録');
+assert.ok($('navhome').textContent.includes('マイ記録'));
 // month switch to Jan 2027
 $('monthPicker').value = '2027-01'; $('monthPicker').onchange({ target: $('monthPicker') });
 assert.equal($('goal').value, '朝散歩', 'Jan goal separate');
@@ -88,6 +87,6 @@ assert.ok($('feed').textContent.includes('まぐ'), 'timeline name');
 // EN switch
 $('lang').click();
 assert.ok($('calTitle').textContent.includes('January 2027'), 'EN month title: ' + $('calTitle').textContent);
-assert.equal($('navLabelHome').textContent, 'My log');
-assert.ok($('subcopy').textContent.includes('own pace'));
+assert.ok($('navhome').textContent.includes('My log'));
+assert.ok($('mainTitle').textContent.includes('KK Morning Club'));
 console.log('dom-smoke.mjs: all dummy-data DOM tests passed');
